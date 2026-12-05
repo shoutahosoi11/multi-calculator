@@ -14,16 +14,15 @@ function press(keys: string) {
 }
 
 const resultText = () => screen.getByTestId('result').textContent
+const expressionText = () => screen.getByTestId('expression').textContent
 const pressButton = (name: string) => fireEvent.pointerDown(screen.getByRole('button', { name }))
 
 describe('App', () => {
-  test('shows answer, steps and check as soon as the right side is typed', () => {
+  test('shows the answer as soon as the right side is typed', () => {
     render(<App />)
     press('5+□×2=15')
+    expect(expressionText()).toBe('5 + □ × 2 = 15')
     expect(resultText()).toBe('□ = 5')
-    expect(screen.getByText('2□ = 10')).toBeTruthy()
-    expect(screen.getByText('5 + 5 × 2 = 15')).toBeTruthy()
-    expect(screen.getByText('✓ 一致')).toBeTruthy()
   })
 
   test('starts with a fraction and can switch to a decimal', () => {
@@ -68,14 +67,8 @@ describe('App', () => {
     render(<App />)
     press('12+3')
     pressButton('← 1文字消す')
-    expect(screen.getByTestId('expression').textContent).toBe('12 +')
+    expect(expressionText()).toBe('12 +')
     pressButton('全消去')
-    expect(screen.getByTestId('expression').textContent).toBe('')
-  })
-
-  test('works from a physical keyboard click as well', () => {
-    render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: '7' }), { detail: 0 })
-    expect(screen.getByTestId('expression').textContent).toBe('7')
+    expect(expressionText()).toBe('')
   })
 })

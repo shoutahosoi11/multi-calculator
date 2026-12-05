@@ -21,7 +21,7 @@ body {
 .calculator {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   height: 100%;
   max-width: 440px;
   margin: 0 auto;
@@ -32,18 +32,18 @@ body {
 
 .expression {
   flex: none;
-  min-height: 60px;
+  min-height: 64px;
   padding: 12px 16px;
   border: 2px solid #8fb4f5;
   border-radius: 12px;
   background: #f8fafc;
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 28px;
+  line-height: 34px;
   text-align: right;
   overflow-wrap: anywhere;
 }
-.expression.small { font-size: 20px; }
-.expression.tiny { font-size: 16px; }
+.expression.small { font-size: 22px; }
+.expression.tiny { font-size: 17px; }
 
 .result-row {
   flex: none;
@@ -51,10 +51,10 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
 }
 .result { margin-left: auto; font-size: 18px; color: #6b7280; text-align: right; overflow-wrap: anywhere; min-width: 0; }
-.result strong { font-size: 34px; color: #2f6ae8; }
+.result strong { font-size: 38px; color: #2f6ae8; }
 
 .mode-switch {
   flex: none;
@@ -67,37 +67,21 @@ body {
   font-size: 14px;
 }
 
-.details {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.card {
+/* The keypad takes the bottom of the screen; each key's height follows the screen height. */
+.keypad {
   flex: none;
-  padding: 8px 14px;
-  border: 1px solid #e5e9f0;
-  border-radius: 10px;
-  background: #f8fafc;
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
-.card h2 { font-size: 12px; color: #6b7280; }
-.card .matched { color: #1e8e4e; font-weight: 700; }
-
-.keypad { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
 .key {
-  height: clamp(40px, 6.8dvh, 58px);
+  height: clamp(44px, 11dvh, 84px);
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   font: inherit;
-  font-size: 22px;
+  font-size: 26px;
   color: inherit;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -107,5 +91,5 @@ body {
 .key.operator { background: #e2e7ef; }
 .key.box { background: #4a7ff0; color: #fff; }
 .key.equals { background: #fdf0c8; color: #b0680f; }
-.key.clear { background: #fdf0ee; color: #d9483b; font-size: 17px; }
-.key.wide { grid-column: span 2; font-size: 17px; }
+.key.clear { background: #fdf0ee; color: #d9483b; font-size: 20px; }
+.key.wide { grid-column: span 2; font-size: 20px; }

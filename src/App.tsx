@@ -1,7 +1,7 @@
 import { useState, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import './App.css'
+import { formatExpressionText } from './format-expression'
 import { formatNumber, type DisplayMode } from './format-number'
-import { formatCheckLines, formatExpressionText, formatSolutionLines } from './format-steps'
 import { applyKey, chooseDefaultDisplayMode, type CalculatorKey } from './input'
 import { calculate, type CalculationResult } from './solve'
 
@@ -31,7 +31,7 @@ const MESSAGES: Partial<Record<CalculationResult['kind'], string>> = {
   cannotCalculate: '計算できません',
 }
 
-// React on touch-down, not on release. onClick only handles keyboard activation.
+// Act on touch-down, not on release. onClick only handles keyboard activation.
 function pressHandlers(action: () => void) {
   return {
     onPointerDown: (event: PointerEvent) => { event.preventDefault(); action() },
@@ -75,25 +75,6 @@ export function App() {
           </button>
         )}
         <output className="result" data-testid="result">{resultContent(result, mode)}</output>
-      </div>
-
-      <div className="details">
-        {result.kind === 'answer' && (
-          <>
-            <section className="card">
-              <h2>途中式</h2>
-              {formatSolutionLines(input, result.steps, result.value, mode).map((line, index) => (
-                <p key={index}>{line}</p>
-              ))}
-            </section>
-            <section className="card">
-              <h2>検算（答えを□に入れて確かめる）</h2>
-              {formatCheckLines(input, result.value, result.leftValue, result.rightValue, mode)
-                .map((line, index) => <p key={index}>{line}</p>)}
-              <p className="matched">✓ 一致</p>
-            </section>
-          </>
-        )}
       </div>
 
       <div className="keypad">
