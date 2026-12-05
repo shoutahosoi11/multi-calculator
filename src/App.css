@@ -20,7 +20,7 @@ body {
 
 .calculator {
   /* One key height for every key, sized so the whole screen fits without scrolling. */
-  --key-height: clamp(40px, calc((100dvh - 200px) / 7), 84px);
+  --key-height: clamp(40px, calc((100dvh - 220px) / 7), 84px);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -54,17 +54,22 @@ body {
 }
 .clear-button:active { filter: brightness(0.9); }
 
+/* Fixed height for two lines: a long expression scrolls up inside the box instead of pushing the keypad down. */
 .expression {
   flex: none;
-  min-height: 64px;
-  padding: 12px 16px;
+  height: 84px;
+  padding: 8px 16px;
   border: 2px solid #8fb4f5;
   border-radius: 12px;
   background: #f8fafc;
   font-size: 28px;
-  line-height: 34px;
+  line-height: 32px;
   text-align: right;
   overflow-wrap: anywhere;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 .expression.small { font-size: 22px; }
 .expression.tiny { font-size: 17px; }
