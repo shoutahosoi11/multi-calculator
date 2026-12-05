@@ -1,6 +1,6 @@
 :root {
   /* Fixed sizes, not viewport-based: a phone browser bar appearing or hiding must not move the keypad. */
-  --key-height: 56px;
+  --key-height: 60px;
   color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
   color: #1f2430;
