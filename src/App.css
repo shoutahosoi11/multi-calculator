@@ -1,6 +1,6 @@
 :root {
   /* Fixed sizes, not viewport-based: a phone browser bar appearing or hiding must not move the keypad. */
-  --key-height: 64px;
+  --key-height: 56px;
   color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
   color: #1f2430;
@@ -20,9 +20,6 @@ body {
 
 #root { height: 100%; }
 
-@media (min-height: 780px) {
-  :root { --key-height: 84px; }
-}
 
 .calculator {
   display: flex;
@@ -90,6 +87,8 @@ body {
 .result { margin-left: auto; font-size: 18px; color: #6b7280; text-align: right; overflow-wrap: anywhere; min-width: 0; }
 .result strong { font-size: 38px; color: #2f6ae8; }
 
+.mode-switch:disabled { opacity: 0.4; }
+
 .mode-switch {
   flex: none;
   padding: 8px 12px;
@@ -113,7 +112,7 @@ body {
   border: 0;
   border-radius: 12px;
   font: inherit;
-  font-size: 26px;
+  font-size: 24px;
   color: inherit;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
