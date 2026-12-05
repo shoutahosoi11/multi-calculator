@@ -1,4 +1,6 @@
 :root {
+  /* Fixed sizes, not viewport-based: a phone browser bar appearing or hiding must not move the keypad. */
+  --key-height: 64px;
   color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
   color: #1f2430;
@@ -18,9 +20,11 @@ body {
 
 #root { height: 100%; }
 
+@media (min-height: 780px) {
+  :root { --key-height: 84px; }
+}
+
 .calculator {
-  /* One key height for every key, sized so the whole screen fits without scrolling. */
-  --key-height: clamp(40px, calc((100dvh - 220px) / 7), 84px);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -97,7 +101,6 @@ body {
   font-size: 14px;
 }
 
-/* The keypad takes the bottom of the screen; each key's height follows the screen height. */
 .keypad {
   flex: none;
   display: grid;
