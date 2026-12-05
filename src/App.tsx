@@ -62,12 +62,13 @@ export function App() {
 
   return (
     <main className="calculator">
-      <div className="expression-frame">
-        <div className={`expression ${sizeClass}`} data-testid="expression">{expression}</div>
+      <div className="clear-row">
         <button type="button" className="clear-button" {...pressHandlers(() => pressKey('clear'))}>
           全消去
         </button>
       </div>
+
+      <div className={`expression ${sizeClass}`} data-testid="expression">{expression}</div>
 
       <div className="result-row">
         {canSwitch && (
