@@ -1,6 +1,6 @@
 :root {
   /* Fixed sizes, not viewport-based: a phone browser bar appearing or hiding must not move the keypad. */
-  --key-height: 64px;
+  --key-height: 63.5px;
   color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
   color: #1f2430;
@@ -46,7 +46,8 @@ body {
 
 .clear-button {
   grid-column: 4;
-  height: var(--key-height);
+  /* Fixed at 64px so the top of the keypad stays where it is. */
+  height: 64px;
   border: 0;
   border-radius: 12px;
   background: #fdf0ee;
