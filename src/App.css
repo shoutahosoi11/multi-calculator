@@ -20,7 +20,7 @@ body {
 
 .calculator {
   /* One key height for every key, sized so the whole screen fits without scrolling. */
-  --key-height: clamp(40px, calc((100dvh - 180px) / 7), 84px);
+  --key-height: clamp(40px, calc((100dvh - 200px) / 7), 84px);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -75,7 +75,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 32px;
+  /* Fixed height, so showing an answer never moves the keypad. */
+  height: 48px;
 }
 .result { margin-left: auto; font-size: 18px; color: #6b7280; text-align: right; overflow-wrap: anywhere; min-width: 0; }
 .result strong { font-size: 38px; color: #2f6ae8; }
