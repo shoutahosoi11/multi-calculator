@@ -71,12 +71,14 @@ export function App() {
       <div className={`expression ${sizeClass}`} data-testid="expression">{expression}</div>
 
       <div className="result-row">
-        <button
-          type="button" className="mode-switch" disabled={!canSwitch}
-          onClick={() => setChosenMode(mode === 'fraction' ? 'decimal' : 'fraction')}
-        >
-          {mode === 'fraction' ? '小数で表示' : '分数で表示'}
-        </button>
+        {canSwitch && (
+          <button
+            type="button" className="mode-switch"
+            onClick={() => setChosenMode(mode === 'fraction' ? 'decimal' : 'fraction')}
+          >
+            {mode === 'fraction' ? '小数で表示' : '分数で表示'}
+          </button>
+        )}
         <output className="result" data-testid="result">{resultContent(result, mode)}</output>
       </div>
 
