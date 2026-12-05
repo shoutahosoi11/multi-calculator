@@ -30,10 +30,29 @@ body {
     calc(10px + env(safe-area-inset-bottom));
 }
 
-.expression {
+.expression-frame {
+  position: relative;
   flex: none;
+}
+
+/* The top strip above the text is reserved for the 全消去 button in the corner. */
+.clear-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fdf0ee;
+  color: #d9483b;
+  font: inherit;
+  font-size: 14px;
+  touch-action: manipulation;
+}
+
+.expression {
   min-height: 64px;
-  padding: 12px 16px;
+  padding: 34px 16px 12px;
   border: 2px solid #8fb4f5;
   border-radius: 12px;
   background: #f8fafc;
@@ -91,5 +110,5 @@ body {
 .key.operator { background: #e2e7ef; }
 .key.box { background: #4a7ff0; color: #fff; }
 .key.equals { background: #fdf0c8; color: #b0680f; }
-.key.clear { background: #fdf0ee; color: #d9483b; font-size: 20px; }
 .key.wide { grid-column: span 2; font-size: 20px; }
+.key.equals.wide { font-size: 34px; }

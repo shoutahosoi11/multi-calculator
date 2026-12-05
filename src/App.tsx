@@ -5,7 +5,7 @@ import { formatNumber, type DisplayMode } from './format-number'
 import { applyKey, chooseDefaultDisplayMode, type CalculatorKey } from './input'
 import { calculate, type CalculationResult } from './solve'
 
-type KeyKind = 'digit' | 'operator' | 'box' | 'equals' | 'clear'
+type KeyKind = 'digit' | 'operator' | 'box' | 'equals'
 type KeyDefinition = { key: CalculatorKey; label?: string; kind: KeyKind; wide?: boolean }
 
 const digit = (key: CalculatorKey): KeyDefinition => ({ key, kind: 'digit' })
@@ -18,8 +18,7 @@ const KEYPAD: KeyDefinition[] = [
   digit('0'), operator('.'), { key: '□', kind: 'box' }, operator('+'),
   operator('('), operator(')'), operator('/'), operator('%'),
   { key: 'backspace', label: '← 1文字消す', kind: 'digit', wide: true },
-  { key: 'clear', label: '全消去', kind: 'clear' },
-  { key: '=', kind: 'equals' },
+  { key: '=', kind: 'equals', wide: true },
 ]
 
 const MESSAGES: Partial<Record<CalculationResult['kind'], string>> = {
@@ -63,7 +62,12 @@ export function App() {
 
   return (
     <main className="calculator">
-      <div className={`expression ${sizeClass}`} data-testid="expression">{expression}</div>
+      <div className="expression-frame">
+        <div className={`expression ${sizeClass}`} data-testid="expression">{expression}</div>
+        <button type="button" className="clear-button" {...pressHandlers(() => pressKey('clear'))}>
+          全消去
+        </button>
+      </div>
 
       <div className="result-row">
         {canSwitch && (
