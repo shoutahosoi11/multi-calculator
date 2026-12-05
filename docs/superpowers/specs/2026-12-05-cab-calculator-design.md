@@ -17,7 +17,7 @@ Web-CAB の四則逆算を **勉強** するための iPhone 用電卓。問題�
 
 ## 技術（決定）
 - React + TypeScript + Vite + Vitest（ai-study-tool と同じ）。素の CSS。計算ライブラリなし。
-- 配信：GitHub リポジトリ `shoutahosoi11/cab-calculator`（公開）→ GitHub Actions → GitHub Pages。
+- 配信：GitHub リポジトリ `shoutahosoi11/multi-calculator`（公開）→ GitHub Actions → GitHub Pages。
 
 ## 画面（1枚目のスクショ準拠・途中式と検算は表示しない）
 上から：入力欄 / 答え（`□ = 60`）と［分数⇄小数］切替ボタン / 途中式 / 検算 / キーパッド。

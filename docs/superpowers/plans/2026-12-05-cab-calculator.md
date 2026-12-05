@@ -19,7 +19,7 @@
 - 表示モード：入力に `.` があれば小数、なければ分数。切替は入力が変わるとリセット。
 - 小数表示：割り切れれば全桁。割り切れなければ小数第4位まで切り捨て＋`…`。小数第4位まで全部 0 なら 0 以外の数字が 4 桁出るまで。
 - 文言：`式が正しくありません` / `成り立つ` / `成り立たない` / `□はどんな数でも成り立つ` / `答えなし` / `0では割れません` / `対応外の式です` / `計算できません` / `✓ 一致`
-- Vite `base: '/cab-calculator/'`。公開先 `https://shoutahosoi11.github.io/cab-calculator/`。
+- Vite `base: '/cab-calculator/'`。公開先 `https://shoutahosoi11.github.io/multi-calculator/`。
 
 ## Review Focus
 
@@ -239,7 +239,7 @@
 **Files:** Create `.github/workflows/deploy.yml`、`README.md`（URL と使い方 3 行）
 
 - [ ] **Step 1: workflow** — `push` to `main` で：checkout → setup-node 22 → `npm ci` → `npx vitest run` → `npm run build` → `actions/upload-pages-artifact`（`dist`）→ `actions/deploy-pages`。`permissions: pages: write, id-token: write`。
-- [ ] **Step 2: リポジトリ作成と push** — `gh repo create shoutahosoi11/cab-calculator --public --source . --push`
-- [ ] **Step 3: Pages 有効化** — `gh api -X POST repos/shoutahosoi11/cab-calculator/pages -f build_type=workflow`（既に有効ならスキップ）→ `gh run watch` で成功を確認
-- [ ] **Step 4: 公開 URL 確認** — `https://shoutahosoi11.github.io/cab-calculator/` をブラウザ（iPhone 幅）で開き、`32+□×0.4=8+□×4/5` → `□ = 60` を確認
+- [ ] **Step 2: リポジトリ作成と push** — `gh repo create shoutahosoi11/multi-calculator --public --source . --push`
+- [ ] **Step 3: Pages 有効化** — `gh api -X POST repos/shoutahosoi11/multi-calculator/pages -f build_type=workflow`（既に有効ならスキップ）→ `gh run watch` で成功を確認
+- [ ] **Step 4: 公開 URL 確認** — `https://shoutahosoi11.github.io/multi-calculator/` をブラウザ（iPhone 幅）で開き、`32+□×0.4=8+□×4/5` → `□ = 60` を確認
 - [ ] **Step 5: Commit**（workflow と README は Step 2 前にコミット済みにする）`ci: deploy to GitHub Pages`

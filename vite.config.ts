@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/cab-calculator/',
+  base: '/multi-calculator/',
   plugins: [react()],
   test: { environment: 'jsdom' },
 })
